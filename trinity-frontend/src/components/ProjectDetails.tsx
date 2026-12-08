@@ -54,11 +54,6 @@ function ProjectDetails() {
                 </div>
 
                 <div className="project-resources">
-                    <a href="http://localhost:5173">
-                        <Play size={22} />
-                        <span><strong>Launch Demo</strong><small>Open the locally running agent workflow</small></span>
-                        <ExternalLink size={18} />
-                    </a>
                     <a href="https://github.com/O-Ayyad/AGI-1-Trinity" target="_blank" rel="noreferrer">
                         <Code2 size={22} />
                         <span><strong>GitHub Repository</strong><small>View the project source code</small></span>
