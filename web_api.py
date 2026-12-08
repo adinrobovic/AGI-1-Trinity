@@ -4,10 +4,22 @@ from queue import Queue
 from threading import Thread
 
 from flask import Flask, Response, request
+from flask_cors import CORS
 
 import cli
 
 app = Flask(__name__)
+CORS(
+    app,
+    resources={
+        r"/api/*": {
+            "origins": [
+                "https://arobovic.me",
+                "http://localhost:5173",
+            ]
+        }
+    },
+)
 
 @app.get("/api/health")
 def health():
