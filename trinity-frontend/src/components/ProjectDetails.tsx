@@ -26,7 +26,7 @@ const team = [
         role: "Developer and Tester · Tester Agent",
         photo: adinPhoto,
     },];const finalReportUrl = "https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Farobovic.me%2FAGI-1-Trinity%2FAGI-1-AMATask-FinalReport.docx";
-const presentationVideoUrl = "";
+const presentationVideoUrl = "https://youtu.be/4S59KNAZ0ZQ";
 
 function ProjectDetails() {
     return (
