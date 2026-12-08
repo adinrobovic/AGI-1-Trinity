@@ -25,10 +25,9 @@ const team = [
         name: "Adin Robovic",
         role: "Developer and Tester · Tester Agent",
         photo: adinPhoto,
-    },
-];
+    },];
 
-const finalReportUrl = "";
+const finalReportUrl = `${import.meta.env.BASE_URL}AGI-1-AMATask-FinalReport.docx`;
 const presentationVideoUrl = "";
 
 function ProjectDetails() {
