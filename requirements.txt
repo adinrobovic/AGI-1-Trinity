@@ -3,3 +3,5 @@ httpx
 mcp
 langgraph
 Flask
+Flask-Cors
+gunicorn
