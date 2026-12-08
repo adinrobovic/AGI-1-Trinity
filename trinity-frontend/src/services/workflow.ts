@@ -1,6 +1,5 @@
 import type { AgentStatus } from "../types/agent";
 
-
 export interface WorkflowResult {
     plan: string;
     code: string;
@@ -18,7 +17,8 @@ export async function runWorkflow(
     prompt: string,
     onProgress: (agent: string, status: AgentStatus) => void,
 ): Promise<WorkflowResult> {
-    const response = await fetch("/api/run", {
+    const apiBaseUrl = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/$/, "");
+    const response = await fetch(`${apiBaseUrl}/api/run`, {
         method: "POST",
         headers: {
             "Content-Type": "application/json",
@@ -42,7 +42,7 @@ export async function runWorkflow(
         while (true) {
             const { value, done } = await reader.read();
             if (done) {
-                throw new Error("The workflow stream ended before returning a result.")
+                throw new Error("The workflow stream ended before returning a result.");
             }
             pending += value;
             const lines = pending.split("\n");
