@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: trinity-api
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn web_api:app --bind 0.0.0.0:$PORT --timeout 300
+    healthCheckPath: /api/health
+    envVars:
+      - key: CLAUDE_BACKEND
+        value: api
+      - key: CONTEXT_DB
+        value: /tmp/context.db
+      - key: CODER_WORKDIR
+        value: /tmp/workspace
+      - key: ANTHROPIC_API_KEY
+        sync: false
